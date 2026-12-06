@@ -40,7 +40,7 @@
 
 1. 在裝置上安裝並登入 Tailscale，確認它加入本帳號的 Tailnet 並獲准訪問管理頁。
 2. 打開相應區域的設備頁，找到自己的設備卡片。
-3. 複製「公網訂閱」並在 Mihomo 相容客戶端新增為遠端訂閱。若是已連接 Tailscale 的電腦，也可選內網訂閱並使用雙路徑。
+3. 複製「公網訂閱」並在 Mihomo 相容客戶端新增為遠端訂閱。已連接 Tailscale 的電腦可選用內網訂閱。日本的內網訂閱使用 Tailnet 節點，洛杉磯的內網訂閱同時提供公網節點與 Tailnet 節點。
 4. 更新一次訂閱，選擇 Rule。確認能發起新的 HTTPS 請求，再判斷出口和速度。
 
 若首頁在電腦上打不開，先確認 Tailscale 狀態與 ACL。Windows 啟用 MagicDNS 時使用完整域名；WSL 或非 Tailscale DNS 可能把 .ts.net 解析到 Funnel 公網 IP，管理頁仍須改用表格中的 Tailnet IP。
