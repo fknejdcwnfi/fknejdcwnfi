@@ -19,8 +19,8 @@
 
 | 伺服器 | 公網訂閱格式 | 備用入口 |
 |---|---|---|
-| 日本 | \`https://azure-vpn.tailf2762b.ts.net/s/<該設備的token>\`（標準 HTTPS 443） | \`https://azure-vpn.tailf2762b.ts.net:8443/s/<該設備的token>\` |
-| 洛杉磯 | \`https://cloudcone-us-01.tailf2762b.ts.net:8443/s/<該設備的token>\` | 使用設備頁顯示的公網訂閱 |
+| 日本 | `https://azure-vpn.tailf2762b.ts.net/s/<該設備的token>`（標準 HTTPS 443） | `https://azure-vpn.tailf2762b.ts.net:8443/s/<該設備的token>` |
+| 洛杉磯 | `https://cloudcone-us-01.tailf2762b.ts.net:8443/s/<該設備的token>` | 使用設備頁顯示的公網訂閱 |
 
 公網訂閱的持有者可以在不連接 Tailscale 的情況下更新該設備配置並連線。每個設備的 token 相當於該設備的訂閱憑據。請勿把完整訂閱、二維碼、導出的 YAML、UUID 或面板密碼提交到 GitHub、聊天或截圖中。若 token 洩露，請在控制面板停用相應設備並按運維手冊重新發布。
 
