@@ -46,13 +46,15 @@ REALITY 節點需要客戶端支援 `xtls-rprx-vision` 與 `X25519MLKEM768`（mi
 
 日本公網的 AUTO 目前依序使用 Funnel 8443、Funnel 443、SNI-WS 和 REALITY。實測中國大陸到日本公網 IP 的 443/8443/2053/2096/80 全部逾時，只有 Tailscale Funnel 8443 可用，吞吐約 1.8–2.8 Mbps，適合穩定回退而非高速。**中國大陸設備若需要速度，請優先使用洛杉磯公網訂閱**；日本公網保留給可直連 443 的網路或 Tailnet 設備。洛杉磯設備頁提供內網與公網兩種訂閱，手機或沒有 Tailnet 路由的設備請匯入公網訂閱。
 
+日本內網（Tailnet）訂閱現在使用 `100.70.179.5:9443` 的 L4 直連（保留 REALITY），實測約 **11.5–12.1 Mbps**，比原本 443 Funnel 路徑（1–3 Mbps）快；公網 9443 不對外開放。**Tailnet 訂閱只給已連 Tailscale 的裝置**；沒有 Tailscale 的平板／手機請用公網訂閱。洛杉磯的內網節點使用 `100.72.101.126:443`，公網訂閱仍為 Funnel 8443。
+
 在 Global 模式下，客戶端會忽略一般分流規則。若電腦需要在 Global 模式同時開啟 Tailnet 管理頁，請在系統代理或 TUN 設定中為 Tailnet 網段及管理域名建立直連例外。手機和平板最簡單的方式仍是規則模式並匯入公網訂閱。
 
 ## 開始使用
 
 1. 在裝置上安裝並登入 Tailscale，確認它加入本帳號的 Tailnet 並獲准訪問管理頁。HarmonyOS NEXT 平板沒有官方 Tailscale 客戶端；請改在已連 Tailnet 的電腦或手機完成此步，取得公網訂閱或離線 YAML 後再傳到平板。不要在平板安裝來源不明的 Tailscale 替代品。
 2. 打開相應區域的設備頁，找到自己的設備卡片。
-3. 複製「公網訂閱」並在 Mihomo 相容客戶端新增為遠端訂閱。已連接 Tailscale 的電腦可選用內網訂閱。日本的內網訂閱使用 Tailnet 節點，洛杉磯的內網訂閱同時提供公網節點與 Tailnet 節點。請勿把 Windows Clash Verge 的 `R*.yaml` 直接傳到平板；那些檔案含 Tailnet 節點（`100.70.179.5` / `100.72.101.126`），平板沒有 Tailnet 路由時會失敗。
+3. 複製「公網訂閱」並在 Mihomo 相容客戶端新增為遠端訂閱。已連接 Tailscale 的電腦可選用內網訂閱。日本的內網訂閱使用 Tailnet 9443 直連（需已連 Tailscale），洛杉磯的內網訂閱同時提供公網節點與 Tailnet 節點。請勿把 Windows Clash Verge 的 `R*.yaml` 直接傳到平板；那些檔案含 Tailnet 節點（`100.70.179.5` / `100.72.101.126`），平板沒有 Tailnet 路由時會失敗。
 4. 更新一次訂閱，選擇 Rule。確認能發起新的 HTTPS 請求，再判斷出口和速度。
 
 若首頁在電腦上打不開，先確認 Tailscale 狀態與 ACL。Windows 啟用 MagicDNS 時使用完整域名；WSL 或非 Tailscale DNS 可能把 .ts.net 解析到 Funnel 公網 IP，管理頁仍須改用表格中的 Tailnet IP。
