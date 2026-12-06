@@ -59,6 +59,8 @@ Dot 的 /healthz 不需要訂閱 token。只有當伺服器最近的授權訂閱
 
 ## 專案與運維文件
 
+日本和洛杉磯的程式碼倉庫為私有倉庫，檢視程式碼與維運文件需要 GitHub 倉庫權限。設備頁、面板和訂閱索引依 Tailscale ACL 授權，不要求裝置另行登入 GitHub。
+
 - [日本伺服器：設備、訂閱與運維說明](https://github.com/fknejdcwnfi/vpn)
 - [洛杉磯伺服器：設備、訂閱與運維說明](https://github.com/fknejdcwnfi/VPN_US)
 - [日本伺服器年度驗收與恢復手冊](https://github.com/fknejdcwnfi/vpn/blob/main/docs/06-RECOVERY.md)
