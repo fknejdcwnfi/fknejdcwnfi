@@ -29,7 +29,7 @@ REALITY 節點需要客戶端支援 `xtls-rprx-vision` 與 `X25519MLKEM768`（mi
 
 | 伺服器 | 公網訂閱格式 | 備用入口 |
 |---|---|---|
-| 日本 | `https://azure-vpn.tailf2762b.ts.net:8443/s/<該設備的token>`（中國大陸實測可用；Tailscale Funnel，約 1.8–2.8 Mbps） | `https://azure-vpn.tailf2762b.ts.net/s/<該設備的token>`（標準 443；部分網路被阻斷） |
+| 日本 | `https://azure-vpn.tailf2762b.ts.net:8443/s/<該設備的token>`（推薦入口） | `https://azure-vpn.tailf2762b.ts.net/s/<該設備的token>`（同一令牌的標準 HTTPS 443 備用入口） |
 | 洛杉磯 | `https://cloudcone-us-01.tailf2762b.ts.net:8443/s/<該設備的token>` | 目前僅 8443；若 8443 被阻擋，請在已連 Tailnet 的裝置下載離線 YAML 再傳到平板。洛杉磯公網目前只有 REALITY 443 一個節點，沒有 WS 回退。 |
 
 公網訂閱的持有者可以在不連接 Tailscale 的情況下更新該設備配置並連線。每個設備的 token 相當於該設備的訂閱憑據。請勿把完整訂閱、二維碼、導出的 YAML、UUID 或面板密碼提交到 GitHub、聊天或截圖中。若 token 洩露，請在控制面板停用相應設備並按運維手冊重新發布。
@@ -46,7 +46,7 @@ REALITY 節點需要客戶端支援 `xtls-rprx-vision` 與 `X25519MLKEM768`（mi
 
 日本公網的 AUTO 目前依序使用 Funnel 8443、Funnel 443、SNI-WS 和 REALITY。實測中國大陸到日本公網 IP 的 443/8443/2053/2096/80 全部逾時，只有 Tailscale Funnel 8443 可用，吞吐約 1.8–2.8 Mbps，適合穩定回退而非高速。**中國大陸設備若需要速度，請優先使用洛杉磯公網訂閱**；日本公網保留給可直連 443 的網路或 Tailnet 設備。洛杉磯設備頁提供內網與公網兩種訂閱，手機或沒有 Tailnet 路由的設備請匯入公網訂閱。
 
-日本內網（Tailnet）訂閱現在使用 `100.70.179.5:9443` 的 L4 直連（保留 REALITY），實測約 **11.5–12.1 Mbps**，比原本 443 Funnel 路徑（1–3 Mbps）快；公網 9443 不對外開放。**Tailnet 訂閱只給已連 Tailscale 的裝置**；沒有 Tailscale 的平板／手機請用公網訂閱。洛杉磯的內網節點使用 `100.72.101.126:443`，公網訂閱仍為 Funnel 8443。
+日本設備頁的「複製內網訂閱」、Clash 二維碼和下載 YAML 現在都使用 `100.70.179.5:9443` 的 Tailnet REALITY 節點。已保存舊 `:2096` 網址的客戶端可從同一張設備卡片複製新內網訂閱，保留原裝置身分。沒有連接 Tailscale 的平板與手機請選公網訂閱。洛杉磯的內網訂閱提供公網與 Tailnet 節點，Tailnet 節點使用 `100.72.101.126:443`。
 
 在 Global 模式下，客戶端會忽略一般分流規則。若電腦需要在 Global 模式同時開啟 Tailnet 管理頁，請在系統代理或 TUN 設定中為 Tailnet 網段及管理域名建立直連例外。手機和平板最簡單的方式仍是規則模式並匯入公網訂閱。
 
