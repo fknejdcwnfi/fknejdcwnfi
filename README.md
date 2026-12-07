@@ -8,11 +8,11 @@
 
 | 平板系統 | 可用客戶端 | 注意 |
 |---|---|---|
-| HarmonyOS NEXT（5/6/7） | ClashBox（HAP） | 只支援 HarmonyOS NEXT；FlClash APK 不能安裝。Tailscale 沒有官方 HarmonyOS NEXT 客戶端，請先在電腦或手機取得公網訂閱／離線 YAML，再傳到平板。 |
-| HarmonyOS 4.x / EMUI（Android 相容） | FlClash（APK） | 需授予 VPN 權限；建議 0.9.4 以上（mihomo 1.19.34）。 |
-| Android | FlClash | 建議 0.9.4 以上；ClashBox 只適用 HarmonyOS NEXT。 |
+| 原生 HarmonyOS NEXT | ClashBox（HAP） | 從已連上 Tailnet 的裝置取得公網訂閱或離線 YAML，再傳到平板。 [Tailscale 官方支援狀態](https://github.com/tailscale/tailscale/issues/12728) |
+| Android、可執行 Android App 的 HarmonyOS／EMUI | FlClash（APK） | 匯入公網訂閱並授予系統 VPN 權限。 [FlClash 發布頁](https://github.com/concord-net/FlClash/releases) |
+| 電腦及其他手機、平板 | 相容的 VPN 客戶端 | 確認客戶端支援 Mihomo YAML 和節點的 VLESS 傳輸方式。已連上 Tailnet 的電腦可選內網訂閱。 |
 
-REALITY 節點需要客戶端支援 `xtls-rprx-vision` 與 `X25519MLKEM768`（mihomo 1.19.9 以上），並使用 `chrome` fingerprint。ClashBox 建議 2.1.0 以上（mihomo 1.19.30）；較舊版本請只使用 WebSocket／Funnel 節點。若 REALITY 連不上，請保留 WS 節點作為回退，不要刪除。
+REALITY 節點需要客戶端支援配置中的 `xtls-rprx-vision`、REALITY 和 `chrome` 指紋。若客戶端支援日本的 WebSocket 節點，可以在日本公網訂閱中選它排查相容性。洛杉磯公網節點需要支援 REALITY。 [ClashBox 發布頁](https://github.com/xiaobaigroup/ClashBox/releases)
 
 ## 快速入口
 
@@ -44,11 +44,11 @@ REALITY 節點需要客戶端支援 `xtls-rprx-vision` 與 `X25519MLKEM768`（mi
 | **Global／全局** | 忽略普通分流規則，透過 GLOBAL 選擇節點或 AUTO。 | 需要全部流量走代理時 |
 | **Direct／直連** | 不經 VPN 節點。 | 對照測速或排查直連網路 |
 
-日本公網的 AUTO 目前依序使用 Funnel 8443、Funnel 443、SNI-WS 和 REALITY。實測中國大陸到日本公網 IP 的 443/8443/2053/2096/80 全部逾時，只有 Tailscale Funnel 8443 可用，吞吐約 1.8–2.8 Mbps，適合穩定回退而非高速。**中國大陸設備若需要速度，請優先使用洛杉磯公網訂閱**；日本公網保留給可直連 443 的網路或 Tailnet 設備。洛杉磯設備頁提供內網與公網兩種訂閱，手機或沒有 Tailnet 路由的設備請匯入公網訂閱。
+日本公網的 AUTO 依序測試 Funnel 8443、Funnel 443、SNI-WS 和 REALITY。手機或沒有 Tailnet 路由的設備請匯入公網訂閱。若日本公網入口在你目前的網路上偏慢，可以選擇洛杉磯公網訂閱。兩站保有各自的設備與訂閱。
 
 日本設備頁的「複製內網訂閱」、Clash 二維碼和下載 YAML 現在都使用 `100.70.179.5:9443` 的 Tailnet REALITY 節點。已保存舊 `:2096` 網址的客戶端可從同一張設備卡片複製新內網訂閱，保留原裝置身分。沒有連接 Tailscale 的平板與手機請選公網訂閱。洛杉磯的內網訂閱提供公網與 Tailnet 節點，Tailnet 節點使用 `100.72.101.126:443`。
 
-在 Global 模式下，客戶端會忽略一般分流規則。若電腦需要在 Global 模式同時開啟 Tailnet 管理頁，請在系統代理或 TUN 設定中為 Tailnet 網段及管理域名建立直連例外。手機和平板最簡單的方式仍是規則模式並匯入公網訂閱。
+兩站的 Mihomo 訂閱已內建 `10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16` 和 `100.64.0.0/10` 的 `DIRECT` 規則。使用 **Rule／規則模式**時，支援這些規則的客戶端匯入後即可套用，無需逐一新增四個地址。Global 會略過 YAML 的一般分流規則。如需同時維護 Tailnet 管理頁，可暫時切回規則模式，或用客戶端支援的系統代理或 TUN 例外。 [Mihomo 路由規則](https://wiki.metacubex.one/en/config/rules/)
 
 ## 開始使用
 
@@ -65,16 +65,15 @@ REALITY 節點需要客戶端支援 `xtls-rprx-vision` 與 `X25519MLKEM768`（mi
 
 1. 只保留一個 VPN 客戶端（ClashBox、FlClash、Tailscale 不要同時搶占系統 VPN）。
 2. 華為設定 → 電池 → 應用啟動 → 手動管理：自啟動、關聯啟動、背景活動全開；電池優化改為「不受限制」。
-3. ClashBox：設定 → 背景運行 → 開啟「模擬畫中畫」與核心恢復；保持通知／實況窗；若原生應用未被代理，於「設定 → 內核」選 `mihomo`。
-4. 若 VPN 圖示仍亮但新請求失敗：停止再啟動 VPN（ClashBox 上游 issue #158）。
-5. FlClash 沒有內建 watchdog（上游 #2374）；睡眠後斷線需手動重連。
-6. URL 匯入失敗時，改用設備頁下載的離線 YAML（ClashBox 在 HarmonyOS 6/7 有相關回報）。
+3. ClashBox：在目前版本支援時開啟「背景運行／模擬畫中畫」。若仍會斷流，再對照測試前台核心模式。 [ClashBox 使用說明](https://github.com/xiaobaigroup/ClashBox/blob/main/README_en.md)
+4. 用同一 Wi-Fi、同一個公網節點，在前台及鎖屏 5、15、30 分鐘後分別發起新的 HTTPS 請求。若 VPN 圖示仍亮但請求失敗，重連後再測，並記下故障時間。 [ClashBox 鎖屏斷流回報](https://github.com/xiaobaigroup/ClashBox/issues/158)
+5. URL 匯入失敗時，改用設備頁下載的公網 YAML。離線檔案需重新下載才能更新。
 
 HarmonyOS 的背景執行與 VPN 核心生命週期仍需在實際平板上驗證；本頁的伺服器修正不能替代實機測試。
 
 ## 公網狀態與監測
 
-Dot 的 /healthz 不需要訂閱 token。只有當伺服器最近的授權訂閱探測及代理資料路徑正常時才返回 200 ok；探測失敗、資料缺失或已過期時返回 503 unavailable。網站只公布整體狀態，不顯示設備、token、客戶端配置或管理資料。
+Dot 可對兩個 `/healthz` 各自設定 HTTPS GET，每 60 秒檢查一次，將 `200 ok` 記為正常，連續三次失敗時告警，恢復 `200` 時更新。網址無需訂閱 token。只有最近的授權訂閱及代理路徑探測均正常時才返回 `200 ok`。探測失敗、資料缺失或已過期時返回 `503 unavailable`。瀏覽器可使用表中的 `/health` 查看整體狀態。
 
 兩台伺服器彼此每五分鐘檢查對方的公開健康入口。洛杉磯觀察日本 443 和 8443，並逐個檢查所公布的 IPv4；日本觀察洛杉磯 8443。站內與跨站樣本分別保存，年度驗收會區分觀察方向、端口、失敗和未知結果。
 
