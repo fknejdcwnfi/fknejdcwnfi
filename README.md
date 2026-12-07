@@ -25,6 +25,8 @@ REALITY 節點需要客戶端支援配置中的 `xtls-rprx-vision`、REALITY 和
 
 **管理頁、設備頁、面板、訂閱索引和 YAML 下載只限獲授權的 Tailscale 設備。** 開啟前要先登入同一 Tailnet，並符合其 ACL 規則。MagicDNS 無法解析時，可使用同一列的 Tailnet IP 備用入口。控制面板仍需輸入面板帳號密碼。
 
+> **內網訂閱與面板只走 Tailnet 直連。** 若客戶端開啟「使用 Clash 代理更新」或全域模式，Tailnet 位址會被伺服器按私網目標拒絕並回傳 `502 Bad Gateway`；請關閉代理更新，或把 `100.64.0.0/10` 與 `*.ts.net` 加入繞過，或改用公網訂閱。
+
 ## 訂閱連結
 
 每台設備都有自己的 token。設備頁會提供可複製的完整訂閱、離線 YAML 及二維碼。README 只列地址格式，不放任何真實 token。
