@@ -1,101 +1,91 @@
-# 個人 VPN 服務入口
+# 日本與洛杉磯 · 個人 VPN 入口
 
-這個頁面彙整日本與洛杉磯兩台彼此獨立的個人 VPN 伺服器。每台伺服器有自己的設備、訂閱、運行監測與維護記錄。
-
-日常最簡單的方式是先連接 Tailscale，打開自己的設備頁，複製該設備的「公網訂閱」，再匯入 Mihomo 相容客戶端。之後更新訂閱和連線時不必保持 Tailscale。日常使用建議選 **Rule／規則模式**。
-
-兩站的設備頁都先顯示「複製公網訂閱」。**用手機或平板掃碼時，展開「連結與掃碼匯入」，掃第一張「公網訂閱」二維碼。** 點二維碼可開啟原圖。想手動複製時，請先展開「顯示完整連結」，避免把含省略號的預覽貼進客戶端。
-
-## 平板與客戶端選擇
-
-| 平板系統 | 可用客戶端 | 注意 |
-|---|---|---|
-| 原生 HarmonyOS NEXT | ClashBox（HAP） | 從已連上 Tailnet 的裝置取得公網訂閱或離線 YAML，再傳到平板。 [Tailscale 官方支援狀態](https://github.com/tailscale/tailscale/issues/12728) |
-| Android、可執行 Android App 的 HarmonyOS／EMUI | FlClash（APK） | 匯入公網訂閱並授予系統 VPN 權限。 [FlClash 發布頁](https://github.com/concord-net/FlClash/releases) |
-| 電腦及其他手機、平板 | 相容的 VPN 客戶端 | 確認客戶端支援 Mihomo YAML 和節點的 VLESS 傳輸方式。已連上 Tailnet 的電腦可選內網訂閱。 |
-
-REALITY 節點需要客戶端支援配置中的 `xtls-rprx-vision`、REALITY 和 `chrome` 指紋。若客戶端支援日本的 WebSocket 節點，可以在日本公網訂閱中選它排查相容性。洛杉磯公網節點需要支援 REALITY。 [ClashBox 發布頁](https://github.com/xiaobaigroup/ClashBox/releases)
+**手機、平板和電腦日常使用「公網訂閱」即可。** 已經匯入過的設備先更新原訂閱，選「規則」和 `AUTO`。兩站分別管理帳號、設備、連結和監測，更新其中一站不會把流量切到另一站。
 
 ## 快速入口
 
-| 區域 | 設備與訂閱頁 | 面板入口 | 公網健康 |
+在已登入本人 Tailscale 帳號的設備上打開設備頁，輸入設備名稱搜尋。開啟面板還需要該站的面板帳號和密碼。若域名打不開，試同一列的 IP 入口。
+
+| 地區 | 設備與訂閱頁 | 簡體中文控制面板 | 公網狀態 |
 |---|---|---|---|
-| 日本 | [設備頁](http://azure-vpn.tailf2762b.ts.net:8080/) · [Tailnet IP 備用](http://100.70.179.5:8080/) | [簡體中文面板](http://azure-vpn.tailf2762b.ts.net:8080/panel-zh) · [IP 備用](http://100.70.179.5:8080/panel-zh) | [Dot /healthz](https://azure-vpn.tailf2762b.ts.net:8443/healthz) · [狀態頁](https://azure-vpn.tailf2762b.ts.net:8443/health) |
-| 洛杉磯 | [設備頁](http://cloudcone-us-01.tailf2762b.ts.net:8080/) · [Tailnet IP 備用](http://100.72.101.126:8080/) | [簡體中文面板](http://cloudcone-us-01.tailf2762b.ts.net:8080/panel-zh) · [IP 備用](http://100.72.101.126:8080/panel-zh) | [Dot /healthz](https://cloudcone-us-01.tailf2762b.ts.net:8443/healthz) · [狀態頁](https://cloudcone-us-01.tailf2762b.ts.net:8443/health) |
+| 日本 | [設備頁](http://azure-vpn.tailf2762b.ts.net:8080/) · [IP 備用](http://100.70.179.5:8080/) | [控制面板](http://azure-vpn.tailf2762b.ts.net:8080/panel-zh) · [IP 備用](http://100.70.179.5:8080/panel-zh) | [瀏覽器](https://azure-vpn.tailf2762b.ts.net:8443/health) · [Dot](https://azure-vpn.tailf2762b.ts.net:8443/healthz) |
+| 洛杉磯 | [設備頁](http://cloudcone-us-01.tailf2762b.ts.net:8080/) · [IP 備用](http://100.72.101.126:8080/) | [控制面板](http://cloudcone-us-01.tailf2762b.ts.net:8080/panel-zh) · [IP 備用](http://100.72.101.126:8080/panel-zh) | [瀏覽器](https://cloudcone-us-01.tailf2762b.ts.net:8443/health) · [Dot](https://cloudcone-us-01.tailf2762b.ts.net:8443/healthz) |
 
-**設備頁和控制面板只走 Tailscale 內網。** 設備頁會逐次核對你的 Tailscale 登入帳號是否在該站的授權清單內。面板還需輸入面板帳號密碼。MagicDNS 無法解析時，可使用同一列的 Tailnet IP 備用入口。公網訂閱持有者只能取得對應的設備配置。
-
-> **內網訂閱與面板只走 Tailnet 直連。** 若客戶端開啟「使用 Clash 代理更新」或全域模式，Tailnet 位址會被伺服器按私網目標拒絕並回傳 `502 Bad Gateway`；請關閉代理更新，或把 `100.64.0.0/10` 與 `*.ts.net` 加入繞過，或改用公網訂閱。
-
-> **兩站共用相同的群組名稱。** `PROXY` 和 `GLOBAL` 都預設選擇 `AUTO`，也能手動選節點。若客戶端保留了先前的 `DIRECT` 選擇，更新後請在使用中的群組改選 `AUTO`。
-
-## 訂閱連結
-
-每台設備都有自己的 token。設備頁會提供可複製的完整訂閱、離線 YAML 及二維碼。README 只列地址格式，不放任何真實 token。
-
-| 伺服器 | 公網訂閱格式 | 備用入口 |
-|---|---|---|
-| 日本 | `https://azure-vpn.tailf2762b.ts.net:8443/s/<該設備的token>`（推薦入口） | `https://azure-vpn.tailf2762b.ts.net/s/<該設備的token>`（同一令牌的標準 HTTPS 443 備用入口） |
-| 洛杉磯 | `https://cloudcone-us-01.tailf2762b.ts.net:8443/s/<該設備的token>` | 目前僅 8443；若 8443 被阻擋，請在已連 Tailnet 的裝置下載離線 YAML 再傳到平板。洛杉磯公網目前只有 REALITY 443 一個節點，沒有 WS 回退。 |
-
-公網訂閱的持有者可以在不連接 Tailscale 的情況下更新該設備配置並連線。每個設備的 token 相當於該設備的訂閱憑據。請勿把完整訂閱、二維碼、導出的 YAML、UUID 或面板密碼提交到 GitHub、聊天或截圖中。若 token 洩露，請在控制面板停用相應設備並按運維手冊重新發布。
-
-公網訂閱回應目前不含 `profile-update-interval` 或 `Subscription-Userinfo`；請在客戶端設定每日更新（FlClash 預設 24 小時），或手動更新。若 URL 匯入失敗（ClashBox 在 HarmonyOS 6/7 有相關回報），請改用裝置頁下載的離線 YAML。
-
-## 三種連線模式
-
-| 模式 | 流量路徑 | 使用場景 |
-|---|---|---|
-| **Rule／規則** | Tailnet、區域網路與指定直連規則直接連線，其餘依 PROXY 規則選路。 | 日常預設模式 |
-| **Global／全局** | 忽略普通分流規則，透過 GLOBAL 選擇節點或 AUTO。 | 需要全部流量走代理時 |
-| **Direct／直連** | 不經 VPN 節點。 | 對照測速或排查直連網路 |
-
-日本公網的 AUTO 依序測試 Funnel 8443、Funnel 443、SNI-WS 和 REALITY。手機或沒有 Tailnet 路由的設備請匯入公網訂閱。若日本公網入口在你目前的網路上偏慢，可以選擇洛杉磯公網訂閱。兩站保有各自的設備與訂閱。
-
-日本內網訂閱與原生 `:2096` 網址都使用 `100.70.179.5:9443`。舊網址直接刷新即可，原設備身份會保留。洛杉磯內網訂閱提供公網和 Tailnet 兩個節點，其中 Tailnet 節點使用 `100.72.101.126:443`。洛杉磯如曾從舊的命令列提示複製 `:2096` Clash 網址，請到原設備卡片點「複製內網訂閱」，無需新增設備。
-
-**看到 `-TS` 報錯時**，先檢查這台設備的 Tailscale 是否在線。沒有 Tailscale 的手機和平板直接選公網訂閱，更新後切回 `AUTO`。若公網和內網都能更新，但鎖屏後斷流，請看下方的[華為平板鎖屏排查](#華為平板鎖屏排查)。
-
-兩站的 Mihomo 訂閱已內建 `10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16` 和 `100.64.0.0/10` 的 `DIRECT` 規則。使用 **Rule／規則模式**時，支援這些規則的客戶端匯入後即可套用，無需逐一新增四個地址。Global 會略過 YAML 的一般分流規則。如需同時維護 Tailnet 管理頁，可暫時切回規則模式，或用客戶端支援的系統代理或 TUN 例外。 [Mihomo 路由規則](https://wiki.metacubex.one/en/config/rules/)
+設備頁和面板只對內網開放。設備頁每次請求都向本機 Tailscale 服務核對來源設備與登入身分。面板入口會轉到本站目前的登入頁，收藏上表入口即可。域名和 IP 的瀏覽器登入狀態各自獨立。
 
 ## 開始使用
 
-1. 在裝置上安裝並登入 Tailscale，確認它加入本帳號的 Tailnet 並獲准訪問管理頁。HarmonyOS NEXT 平板沒有官方 Tailscale 客戶端；請改在已連 Tailnet 的電腦或手機完成此步，取得公網訂閱或離線 YAML 後再傳到平板。不要在平板安裝來源不明的 Tailscale 替代品。
-2. 打開相應區域的設備頁，找到自己的設備卡片。
-3. 複製「公網訂閱」並在 Mihomo 相容客戶端新增為遠端訂閱。已連接 Tailscale 的電腦可選用內網訂閱。日本的內網訂閱使用 Tailnet 9443 直連（需已連 Tailscale），洛杉磯的內網訂閱同時提供公網節點與 Tailnet 節點。請勿把 Windows Clash Verge 的 `R*.yaml` 直接傳到平板；那些檔案含 Tailnet 節點（`100.70.179.5` / `100.72.101.126`），平板沒有 Tailnet 路由時會失敗。
-4. 更新一次訂閱，選擇 Rule。確認能發起新的 HTTPS 請求，再判斷出口和速度。
+1. **找到自己的設備**。已有卡片就沿用，只有新設備才點「新增設備」。若平板只使用公網，可以從已授權的電腦開啟設備頁。
+2. **選一種匯入方式**。同一台設備使用「複製公網訂閱」，在客戶端新增遠端訂閱。另一台手機或平板可展開「連結與掃碼匯入」，掃第一張「公網訂閱」二維碼。點二維碼可放大。手動複製時請先顯示完整連結，帶省略號的預覽無法直接匯入。
+3. **更新一次並驗證**。選「規則」和 `AUTO`，打開一個新的 HTTPS 網頁。公網訂閱的後續更新和代理連線都不要求開啟 Tailscale。相容客戶端可以讀取訂閱回應的 12 小時更新提示，已儲存的設定與實際排程由客戶端決定。[Clash Verge Rev 更新間隔說明](https://www.clashverge.dev/guide/url_schemes.html#profile-update-interval)
 
-若首頁在電腦上打不開，先確認 Tailscale 狀態與 ACL。Windows 啟用 MagicDNS 時使用完整域名；WSL 或非 Tailscale DNS 可能把 .ts.net 解析到 Funnel 公網 IP，管理頁仍須改用表格中的 Tailnet IP。
+| 需求 | 操作 |
+|---|---|
+| 手機或平板只走公網 | 用自己設備的公網訂閱，保留一個運行中的 VPN 客戶端 |
+| 電腦長期連接 Tailscale | 可用內網訂閱。管理頁、面板和內網訂閱都應直連 |
+| 客戶端不能匯入網址 | 在已授權的設備頁下載「公網 YAML」，私下傳給對應設備並在本機匯入。離線檔案需要重新下載才會更新 |
+| 需要兩個地區 | 分別取得兩站的設備訂閱，在客戶端選擇要使用的地區。每站的 AUTO 只在本站內選路 |
+
+**保護憑據。** 完整訂閱、二維碼、VLESS 連結和 YAML 都能代表設備身分。不要貼到公開倉庫、線上轉換服務、聊天或截圖裡。連結意外外洩時，在原站停用相關設備並按私有操作手冊更換身分。
+
+## 訂閱與節點
+
+下表只列格式，請用設備頁的按鈕取得完整連結。訂閱網址負責更新配置，配置內的節點負責代理連線。
+
+| 地區 | 公網訂閱格式 | 公網節點與備援 |
+|---|---|---|
+| 日本 | `https://azure-vpn.tailf2762b.ts.net:8443/s/<設備令牌>` | 若 8443 無法下載訂閱，備用格式為 `https://azure-vpn.tailf2762b.ts.net/s/<設備令牌>`。AUTO 依序嘗試 Funnel 8443、Funnel 443、SNI-WS、REALITY |
+| 洛杉磯 | `https://cloudcone-us-01.tailf2762b.ts.net:8443/s/<設備令牌>` | 訂閱下載走 8443。支援備援的設備會先列 WebSocket 8443，並保留 REALITY 443，由 AUTO 根據測速選路。若 8443 無法下載，改用離線公網 YAML |
+
+- **日本舊內網訂閱**可直接更新。設備頁和原生 `:2096` Clash 訂閱都使用內網 9443。
+- **洛杉磯舊公網網址**沿用原連結，更新後取得原設備目前的公網配置。舊版內網 `/clash` 和新內網訂閱都保留內網 443 與公網 443。若存的是歷史命令列提示的 `:2096` Clash 地址，請在原設備卡片複製內網訂閱，不用重建設備。
+- **看到 `-TS` 顯示 Error** 時，先確認正在用哪份訂閱。這是內網節點，平板只走公網時不需要它。更新公網訂閱並重新選 AUTO。若仍出現 `-TS`，核對是否啟用了舊的本地檔案、內網配置或客戶端合併規則。
+- 需使用支援 Mihomo YAML 的客戶端。REALITY 節點要求支援 Vision、REALITY 及相應的 TLS 指紋。WebSocket 節點要求支援 VLESS、WebSocket 和 TLS 憑證驗證。切換節點主要影響新連線，已中斷的下載可能要重試。
+
+## 三種連線模式
+
+| 模式 | 如何選擇 | 適用場景 |
+|---|---|---|
+| 規則 Rule | `PROXY → AUTO` | 日常預設。內網和符合直連規則的請求直連，其他流量按代理組選路 |
+| 全局 Global | `GLOBAL → AUTO` 或指定節點 | 普通分流規則會被略過。客戶端可能保留上次手選的節點 |
+| 直連 Direct | 使用本機網路 | 測試本機連線或做速度對照 |
+
+兩站的規則模式已包含 `10.0.0.0/8`、`172.16.0.0/12`、`192.168.0.0/16` 和 `100.64.0.0/10` 的直連規則。支援這些規則的客戶端無需手填四個網段。使用全局模式時，若內網更新或面板顯示 502，先切回規則模式，關閉「使用 Clash 代理更新」後再試。若名為 AUTO 的組仍然直連，檢查目前使用的 PROXY 或 GLOBAL 是否上次手動選過 DIRECT。
 
 ## 華為平板鎖屏排查
 
-若 VPN 圖示仍顯示連線，但平板切到背景或鎖屏後新網路請求失敗，請先依下列清單處理；更完整的私有版說明在[華為平板鎖屏對照](https://github.com/fknejdcwnfi/vpn/blob/main/docs/HUAWEI-LOCKSCREEN.md)（私有倉庫，需 GitHub 權限）。
+平板只使用公網訂閱時，先維持同一個 Wi-Fi、同一個公網節點和一個 VPN 客戶端。不要把 Windows 客戶端的 `R*.yaml` 整份移到平板。
 
-1. 只保留一個 VPN 客戶端（ClashBox、FlClash、Tailscale 不要同時搶占系統 VPN）。
-2. 華為設定 → 電池 → 應用啟動 → 手動管理：自啟動、關聯啟動、背景活動全開；電池優化改為「不受限制」。
-3. ClashBox：在目前版本支援時開啟「背景運行／模擬畫中畫」。若仍會斷流，再對照測試前台核心模式。 [ClashBox 使用說明](https://github.com/xiaobaigroup/ClashBox/blob/main/README_en.md)
-4. 用同一 Wi-Fi、同一個公網節點，在前台及鎖屏 5、15、30 分鐘後分別發起新的 HTTPS 請求。若 VPN 圖示仍亮但請求失敗，重連後再測，並記下故障時間。 [ClashBox 鎖屏斷流回報](https://github.com/xiaobaigroup/ClashBox/issues/158)
-5. URL 匯入失敗時，改用設備頁下載的公網 YAML。離線檔案需重新下載才能更新。
+1. 若只有鎖屏或切到背景後無法連線，而系統提供「應用啟動管理」，請允許實際使用的客戶端在背景活動。若支援多任務卡片加鎖，也可下拉該應用卡片加鎖。[華為背景運行說明](https://consumer.huawei.com/cn/support/content/zh-cn00428704/)
+2. HarmonyOS 5 及以上在「設定 → 電池」查看「允許休眠時通知」。4.3 及以下在「電池 → 更多電池設定」查看「休眠時始終保持網路連線」。只調整實機上有的選項。[華為鎖屏網路說明](https://consumer.huawei.com/cn/support/content/zh-cn00413178/)
+3. 原生 HarmonyOS 可查閱 [ClashBox 說明](https://github.com/xiaobaigroup/ClashBox)。若該版本支援背景運行或模擬畫中畫，可逐項對照。可運行 Android 應用的系統請核實 [FlClash](https://github.com/concord-net/FlClash) 能取得系統 VPN 權限。背景活動可能增加耗電。
+4. 前台先開一個新網頁。鎖屏 5、15、30 分鐘後分別解鎖再試。記下失敗時間、VPN 圖示、重連能否恢復。同時用另一台設備查看該站健康頁。請只記錄現象，不傳含憑據的配置。
 
-HarmonyOS 的背景執行與 VPN 核心生命週期仍需在實際平板上驗證；本頁的伺服器修正不能替代實機測試。
+健康頁反映伺服器與公開入口。平板的鎖屏表現仍需實機驗證。[私有排查清單](https://github.com/fknejdcwnfi/vpn/blob/main/docs/HUAWEI-LOCKSCREEN.md)
 
-## 公網狀態與監測
+## Dot 公網監測
 
-Dot 可對兩個 `/healthz` 各自設定 HTTPS GET，每 60 秒檢查一次，將 `200 ok` 記為正常，連續三次失敗時告警，恢復 `200` 時更新。網址無需訂閱 token。只有最近的授權訂閱及代理路徑探測均正常時才返回 `200 ok`。探測失敗、資料缺失或已過期時返回 `503 unavailable`。瀏覽器可使用表中的 `/health` 查看整體狀態。
+將兩站設為獨立 HTTPS GET 監測，不需要帳號、Cookie 或訂閱令牌。不要把 `/s/` 地址交給監測服務。
 
-兩台伺服器每五分鐘檢查對方的公網健康入口。洛杉磯觀察日本 443 和 8443，日本觀察洛杉磯 8443，各自逐一測試已公布的 IPv4。洛杉磯站內探測失敗會先記錄結果，15 秒後再完整檢查一次。年度紀錄會保留首次失敗和各個入口的未知結果。
+| 監測名稱 | 完整網址 |
+|---|---|
+| 日本 | [https://azure-vpn.tailf2762b.ts.net:8443/healthz](https://azure-vpn.tailf2762b.ts.net:8443/healthz) |
+| 洛杉磯 | [https://cloudcone-us-01.tailf2762b.ts.net:8443/healthz](https://cloudcone-us-01.tailf2762b.ts.net:8443/healthz) |
 
-洛杉磯也會核對每份公網配置與發布清單，內容不符時停止分發相應配置。兩站的 `/healthz` 都只回傳狀態，不需要提交訂閱網址。Dot 每分鐘輪詢可以較早發現入口失聯，後端代理檢查有自己的取樣週期。看到綠色狀態時，仍需在實際使用的網路與設備上確認連線。
+建議每 60 秒檢查，保留 TLS 憑證校驗，超時 15 秒。成功條件為 HTTP 200，正文去除末尾換行後等於 `ok`。連續 3 次失敗再告警，恢復後發一次通知。若服務支援多地址重試，可在失敗時重新解析域名並嘗試其他地址。請勿固定公網 IP。
 
-短期成功樣本不等於長期零中斷證明。長期結果和可用性窗口請看各伺服器的服務文件與部署記錄。
+| 結果 | 判讀 |
+|---|---|
+| `200 ok` | 當前發布校驗通過，近期授權下載和代理探測成功 |
+| `503 unavailable` | 服務未就緒、校驗失敗或沒有 11 分鐘內的成功樣本 |
+| `429` | 健康路徑請求過頻，依 `Retry-After` 延遲再試 |
+| DNS、連線或 TLS 超時 | 從這個探測位置未取得 HTTP 結果，請對照另一地區與下一次檢查 |
 
-## 專案與運維文件
+瀏覽器狀態頁每 60 秒刷新。每站約每 5 分鐘自行驗證訂閱與代理，另從對方站點測試各自的公開 HTTPS 入口。有任一連接埠整輪未成功時，跨站探測會保留原始記錄，10 秒後再檢查一次。洛杉磯站內的失敗確認間隔為 15 秒。兩個站點各自運行，也各自發現故障，不會因為對方離線就拒絕本地訂閱。
 
-日本和洛杉磯的程式碼倉庫為私有倉庫，檢視程式碼與維運文件需要 GitHub 倉庫權限。設備頁、面板和訂閱索引依 Tailscale ACL 授權，不要求裝置另行登入 GitHub。以下連結指向私有倉庫，公開讀者會看到 404。
+## 私有運維資料
 
-- [日本伺服器：設備、訂閱與運維說明](https://github.com/fknejdcwnfi/vpn)
-- [洛杉磯伺服器：設備、訂閱與運維說明](https://github.com/fknejdcwnfi/VPN_US)
-- [日本伺服器年度驗收與恢復手冊](https://github.com/fknejdcwnfi/vpn/blob/main/docs/06-RECOVERY.md)
-- [洛杉磯伺服器性能與驗收紀錄](https://github.com/fknejdcwnfi/VPN_US/blob/main/docs/PERFORMANCE.md)
+- 日本的[架構與操作](https://github.com/fknejdcwnfi/vpn)和[年度驗收與恢復](https://github.com/fknejdcwnfi/vpn/blob/main/docs/06-RECOVERY.md)
+- 洛杉磯的[服務與部署](https://github.com/fknejdcwnfi/VPN_US)和[備份與恢復](https://github.com/fknejdcwnfi/VPN_US/blob/main/docs/RECOVERY.md)
 
-兩台伺服器的服務、設備身份、訂閱 token 和部署各自獨立。使用者從本頁只需要選擇區域，再從對應設備頁取得自己的訂閱。
+私有倉庫需要 GitHub 權限。日常使用從[快速入口](#快速入口)進入即可。
